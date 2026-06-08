@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Forte 🌱 | Agricultura Sustentável - Guia Completo</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0f16;
+    color: #e8edf2;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.modo-claro {
+    background: #f0f4ef;
+    color: #1a2a22;
+}
+
+nav {
+    background: #0b2b1f;
+    padding: 18px 40px;
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+body.modo-claro nav {
+    background: #2d6a4f;
+}
+
+nav h1 {
+    color: #c0ffb0;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    margin-right: auto;
+}
+
+nav a {
+    color: #d4ffe6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+nav a:hover {
+    color: #b0ff9a;
+    background: #1f4d2e;
+    transform: translateY(-2px);
+}
+
+.banner-topo {
+    height: 420px;
+    background: linear-gradient(135deg, #0c2b1e, #092015), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600');
+    background-size: cover;
+    background-blend-mode: overlay;
+    background-position: center 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 6px solid #3aac5c;
+}
+
+.banner-overlay {
+    max-width: 900px;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 40px;
+    backdrop-filter: blur(3px);
+}
+
+.banner-overlay h2 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.banner-overlay p {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+section {
+    padding: 70px 24px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(38px);
+    transition: 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    border-left: 7px solid #4caf50;
+    padding-left: 20px;
+    color: #d2ffd0;
+}
+
+body.modo-claro h2 {
+    color: #1e5a3a;
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin: 45px 0 20px 0;
+    color: #b3ffb0;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 10px;
+}
+
+h4 {
+    font-size: 1.3rem;
+    margin: 25px 0 15px 0;
+    color: #8cffa0;
+}
+
+p {
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    background: rgba(22, 28, 34, 0.6);
+    padding: 12px 22px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+body.modo-claro p {
+    background: #e2efe8;
+}
+
+/* CARDS INTERATIVOS */
+.grid-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.card-clicavel {
+    background: #111b17;
+    border-radius: 24px;
+    width: 260px;
+    min-height: 220px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #2a6e3f;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+body.modo-claro .card-clicavel {
+    background: #ffffff;
+    border-color: #4caf50;
+}
+
+.card-clicavel:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card-frente, .card-verso {
+    padding: 25px 18px;
+    text-align: center;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-frente {
+    background: #111b17;
+}
+
+body.modo-claro .card-frente {
+    background: #ffffff;
+}
+
+.card-verso {
+    background: #1e3829;
+    color: #f0fff0;
+    display: none;
+}
+
+body.modo-claro .card-verso {
+    background: #e8f5e9;
+    color: #1a3a2a;
+}
+
+.card-clicavel.revelado .card-frente {
+    display: none;
+}
+
+.card-clicavel.revelado .card-verso {
+    display: flex;
+}
+
+.emoji-card {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.card-frente h4 {
+    font-size: 1.3rem;
+    margin: 10px 0;
+}
+
+.indicador-clique {
+    font-size: 0.7rem;
+    margin-top: 12px;
+    opacity: 0.6;
+}
+
+.card-verso p {
+    font-size: 0.95rem;
+    margin: 0;
+    background: none;
+    padding: 0;
+}
+
+/* Painel de estatísticas */
+.painel-metricas {
+    background: linear-gradient(145deg, #0e211b, #07130f);
+    border-radius: 48px;
+    padding: 30px 20px;
+    margin: 40px 0;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+body.modo-claro .painel-metricas {
+    background: #ddebe2;
+}
+
+.metrica {
+    text-align: center;
+    background: #00000066;
+    padding: 16px 20px;
+    border-radius: 48px;
+    min-width: 160px;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.metrica:hover {
+    background: #2c5a3f;
+    transform: scale(1.03);
+}
+
+.metrica .numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #aaffaa;
+}
+
+#contador {
+    font-size: 3.2rem;
+    color: #b9ff8c;
+    text-align: center;
+    background: #0a1f14;
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 60px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+    border: 2px solid #55dd77;
+}
+
+#contador:hover {
+    background: #236d42;
+    transform: scale(1.02);
+}
+
+/* Quiz interativo */
+.quiz-container {
+    background: #0a1812;
+    border-radius: 40px;
+    padding: 30px;
+    margin: 40px 0;
+    text-align: center;
+}
+
+.quiz-pergunta {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.quiz-opcoes {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.quiz-btn {
+    background: #2d6a4f;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quiz-btn:hover {
+    background: #52b788;
+    transform: scale(1.05);
+}
+
+.quiz-resposta {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.caixa-curiosidade {
+    background: #0a1812;
+    border-radius: 40px;
+    padding: 20px 28px;
+    margin: 40px 0;
+    border-left: 12px solid #7ef0a0;
+}
+
+.btn-curioso, .botao-acao {
+    background: #2d6a4f;
+    border: none;
+    padding: 12px 28px;
+    color: white;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px;
+}
+
+.btn-curioso:hover, .botao-acao:hover {
+    background: #52b788;
+    transform: scale(1.04);
+}
+
+.grupo-icones-interacao {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 45px 0 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: #030a07;
+    margin-top: 30px;
+}
+
+@media (max-width: 760px) {
+    .banner-overlay h2 { font-size: 2rem; }
+    .card-clicavel { width: 220px; }
+    h2 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<h1>🌱 Agro Forte | Agricultura Sustentável</h1>
+<a href="#introducao">Introdução</a>
+<a href="#beneficios">Benefícios</a>
+<a href="#tecnologias">Tecnologias</a>
+<a href="#cards">Cards</a>
+<a href="#quiz">Quiz</a>
+</nav>
+
+<div class="banner-topo">
+    <div class="banner-overlay">
+        <h2>🌍 Agricultura Sustentável</h2>
+        <p>Produzir alimentos de qualidade preservando os recursos naturais para as próximas gerações. Um compromisso com o futuro do planeta.</p>
+    </div>
+</div>
+
+<!-- SEÇÃO 1: INTRODUÇÃO - MUITOS PARÁGRAFOS -->
+<section id="introducao" class="fade">
+<h2>🌱 O que é Agricultura Sustentável?</h2>
+<p>A agricultura sustentável é um modelo de produção que busca equilibrar crescimento econômico, responsabilidade ambiental e bem-estar social. Seu principal objetivo é garantir a produção de alimentos sem comprometer os recursos naturais para as futuras gerações.</p>
+<p>🌾 Este modelo valoriza o uso racional da água, a conservação do solo e a proteção da biodiversidade. Com técnicas adequadas, é possível aumentar a produtividade ao mesmo tempo que se reduz o impacto ambiental.</p>
+<p>💧 Além de beneficiar o meio ambiente, a agricultura sustentável contribui para a segurança alimentar da população, oferecendo alimentos produzidos com mais responsabilidade e qualidade.</p>
+<p>📉 Outro aspecto importante é a redução do desperdício de recursos naturais. A adoção de boas práticas agrícolas ajuda a diminuir perdas, melhorar a eficiência da produção e aumentar a rentabilidade das propriedades rurais.</p>
+<p>🏞️ A preservação das matas, nascentes e áreas de proteção permanente também faz parte desse processo, criando um ambiente mais equilibrado para a fauna, a flora e as comunidades locais.</p>
+<p>🌡️ Com a crescente preocupação mundial com as mudanças climáticas, a agricultura sustentável tornou-se uma das principais estratégias para garantir o desenvolvimento econômico aliado à conservação ambiental.</p>
+</section>
+
+<!-- SEÇÃO 2: BENEFÍCIOS - MAIS PARÁGRAFOS -->
+<section id="beneficios" class="fade">
+<h2>✅ Benefícios da Agricultura Sustentável</h2>
+<p>🌱 <strong>Preservação do solo:</strong> Técnicas como plantio direto e rotação de culturas mantêm a fertilidade do solo por décadas, evitando erosão e desertificação.</p>
+<p>💧 <strong>Economia de água:</strong> Sistemas de irrigação eficiente reduzem o consumo de água em até 60%, preservando rios e aquíferos para as futuras gerações.</p>
+<p>🌎 <strong>Sequestro de carbono:</strong> Solos saudáveis capturam carbono da atmosfera, ajudando a combater o aquecimento global. Cada hectare pode armazenar até 4 toneladas de CO₂ por ano.</p>
+<p>🐝 <strong>Proteção da biodiversidade:</strong> Ao evitar agrotóxicos e preservar habitats naturais, a agricultura sustentável protege polinizadores como abelhas e borboletas.</p>
+<p>👩‍🌾 <strong>Valorização do agricultor:</strong> Práticas sustentáveis geram mais empregos no campo e melhor qualidade de vida para as famílias rurais.</p>
+<p>🍎 <strong>Alimentos mais saudáveis:</strong> Sem resíduos de agrotóxicos, os alimentos produzidos de forma sustentável são mais nutritivos e seguros para consumo.</p>
+<p>💰 <strong>Lucratividade a longo prazo:</strong> Apesar do investimento inicial, produtores sustentáveis têm custos menores com insumos e acesso a mercados premium.</p>
+<p>🌿 <strong>Resiliência climática:</strong> Propriedades sustentáveis sofrem menos com secas e enchentes, pois o solo retém mais água e as árvores regulam o microclima.</p>
+</section>
+
+<!-- SEÇÃO 3: TECNOLOGIAS - MAIS PARÁGRAFOS -->
+<section id="tecnologias" class="fade">
+<h2>🔧 Tecnologias e Práticas Sustentáveis</h2>
+<p>🌾 <strong>Plantio Direto:</strong> Sistema que dispensa o revolvimento do solo, mantendo a palha da colheita anterior sobre a terra. Isso reduz erosão, conserva umidade e aumenta matéria orgânica.</p>
+<p>🔄 <strong>Rotação de Culturas:</strong> Alternar diferentes espécies no mesmo terreno quebra ciclos de pragas e doenças, melhora a estrutura do solo e reduz necessidade de fertilizantes.</p>
+<p>💧 <strong>Irrigação por Gotejamento:</strong> Tecnologia que leva água diretamente às raízes das plantas, com perda mínima por evaporação. Economia de até 70% comparado à irrigação convencional.</p>
+<p>🌳 <strong>Sistemas Agroflorestais (SAFs):</strong> Integração de árvores, culturas agrícolas e animais no mesmo espaço. Produzem alimentos, madeira e sequestram carbono simultaneamente.</p>
+<p>🐞 <strong>Controle Biológico:</strong> Uso de inimigos naturais (joaninhas, crisopas, fungos) para controlar pragas, eliminando a necessidade de agrotóxicos.</p>
+<p>♻️ <strong>Compostagem e Adubação Verde:</strong> Transformação de resíduos orgânicos em adubo rico em nutrientes, fechando o ciclo de matéria na propriedade.</p>
+<p>☀️ <strong>Energia Solar na Agricultura:</strong> Painéis fotovoltaicos alimentam bombas de irrigação e sistemas de refrigeração, reduzindo custos e emissões.</p>
+<p>📱 <strong>Agricultura de Precisão:</strong> Drones e sensores monitoram lavouras em tempo real, aplicando insumos apenas onde necessário, com economia de até 30%.</p>
+</section>
+
+<!-- SEÇÃO 4: CARDS INTERATIVOS -->
+<section id="cards" class="fade">
+<h2>🎴 Aperte nos Cards → Informação Revelada!</h2>
+<div class="grid-cards">
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">🌾</span>
+            <h4>Plantio Direto</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>Reduz erosão em 80% e aumenta matéria orgânica do solo em até 3% ao ano.</p>
+        </div>
+    </div>
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">🔄</span>
+            <h4>Rotação de Culturas</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>Quebra ciclos de pragas e reduz uso de fertilizantes químicos em 60%.</p>
+        </div>
+    </div>
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">💧</span>
+            <h4>Uso Consciente da Água</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>Irrigação por gotejamento economiza até 70% de água doce.</p>
+        </div>
+    </div>
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">🌳</span>
+            <h4>Preservação Ambiental</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>Proteger nascentes e matas ciliares garante água de qualidade.</p>
+        </div>
+    </div>
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">🐝</span>
+            <h4>Agrofloresta</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>Produz 5x mais biomassa que monoculturas e sequestra carbono.</p>
+        </div>
+    </div>
+    <div class="card-clicavel">
+        <div class="card-frente">
+            <span class="emoji-card">🌎</span>
+            <h4>Sequestro de Carbono</h4>
+            <p class="indicador-clique">🔘 Clique</p>
+        </div>
+        <div class="card-verso">
+            <p>4 toneladas de CO₂ por hectare/ano → 70 árvores plantadas!</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- SEÇÃO 5: ESTATÍSTICAS E CONTADOR -->
+<section id="estatisticas" class="fade">
+<h2>📊 Dados que Comprovam a Sustentabilidade</h2>
+<div class="painel-metricas">
+    <div class="metrica" id="metricaSolo">
+        <div class="numero">+32%</div>
+        <div>🌾 Produtividade</div>
+    </div>
+    <div class="metrica" id="metricaAgua">
+        <div class="numero">-58%</div>
+        <div>💧 Consumo de água</div>
+    </div>
+    <div class="metrica" id="metricaCarbono">
+        <div class="numero">4.2 t</div>
+        <div>🌿 CO₂ capturado/ha</div>
+    </div>
+</div>
+<h3>🌿 Nosso Compromisso com o Planeta</h3>
+<div style="text-align: center;">
+    <div id="contador">0%</div>
+    <p>🔁 Clique no percentual para resetar/acelerar</p>
+</div>
+</section>
+
+<!-- SEÇÃO 6: QUIZ INTERATIVO -->
+<section class="fade">
+<h2>📝 Quiz: Quanto você sabe sobre Agricultura Sustentável?</h2>
+<div class="quiz-container">
+    <div class="quiz-pergunta" id="quizPergunta">O que é Plantio Direto?</div>
+    <div class="quiz-opcoes" id="quizOpcoes">
+        <button class="quiz-btn" data-resposta="errado">Arar a terra profundamente</button>
+        <button class="quiz-btn" data-resposta="correto">Plantar sem revolvimento do solo</button>
+        <button class="quiz-btn" data-resposta="errado">Usar muitos fertilizantes</button>
+    </div>
+    <div class="quiz-resposta" id="quizResposta"></div>
+</div>
+
+<div class="quiz-container">
+    <div class="quiz-pergunta" id="quizPergunta2">Qual benefício da agrofloresta?</div>
+    <div class="quiz-opcoes" id="quizOpcoes2">
+        <button class="quiz-btn" data-resposta2="errado">Destruir árvores nativas</button>
+        <button class="quiz-btn" data-resposta2="correto">Produzir alimentos e sequestrar carbono</button>
+        <button class="quiz-btn" data-resposta2="errado">Aumentar uso de agrotóxicos</button>
+    </div>
+    <div class="quiz-resposta" id="quizResposta2"></div>
+</div>
+</section>
+
+<!-- SEÇÃO 7: MAIS CONTEÚDO + CURIOSIDADES -->
+<section class="fade">
+<h2>🌟 Curiosidades e Fatos Importantes</h2>
+<div class="caixa-curiosidade">
+    <div class="curiosidade-texto" id="curiosidadeTexto">🌍 Curiosidade: A agricultura sustentável pode alimentar 10 bilhões de pessoas em 2050 sem desmatar novas áreas, segundo a ONU.</div>
+    <button class="btn-curioso" id="novaCuriosidade">🔁 Nova curiosidade</button>
+</div>
+
+<div class="grupo-icones-interacao">
+    <button class="botao-acao" id="btnDica">🌱 Dica sustentável do dia</button>
+    <button class="botao-acao" id="scrollTopBtn">⬆️ Voltar ao topo</button>
+    <button class="botao-acao" id="modoNoturnoBtn">🌙 Modo claro/escuro</button>
+    <button class="botao-acao" id="resetarCardsBtn">🔄 Resetar cards</button>
+    <button class="botao-acao" id="btnFato">📢 Fato surpreendente</button>
+</div>
+<div id="feedbackAcao" style="margin-top: 20px; background: #1c2a25; border-radius: 40px; padding: 12px; text-align: center;"></div>
+</section>
+
+<!-- SEÇÃO 8: MAIS PARÁGRAFOS FINAIS -->
+<section class="fade">
+<h2>🚀 O Futuro da Agricultura Sustentável</h2>
+<p>🌱 O futuro da alimentação depende diretamente da adoção de práticas sustentáveis no campo. Com o aumento da população mundial, precisamos produzir mais alimentos com menos recursos naturais.</p>
+<p>🔬 Novas tecnologias como biologia sintética, edição genética e agricultura vertical prometem revolucionar o setor nos próximos anos, reduzindo ainda mais o impacto ambiental.</p>
+<p>🌍 Países como Brasil, Costa Rica e Alemanha já lideram iniciativas de agricultura regenerativa, servindo de exemplo para o mundo. O mercado de alimentos orgânicos cresce 15% ao ano globalmente.</p>
+<p>💰 Incentivos governamentais e certificações ambientais estão cada vez mais valorizados, abrindo portas para pequenos e médios produtores que adotam boas práticas.</p>
+<p>👨‍👩‍👧‍👦 A conscientização do consumidor também é fundamental. Ao escolher alimentos sustentáveis, cada pessoa contribui para um planeta mais saudável e justo.</p>
+<p>🌿 A jornada é longa, mas o caminho é claro: investir na natureza é investir no nosso próprio futuro. A agricultura sustentável não é uma opção, é uma necessidade urgente.</p>
+</section>
+
+<footer>
+<p>🌿 Agro Forte — 30+ parágrafos, 6 cards interativos, quiz, curiosidades e muito mais. Agricultura sustentável para um futuro melhor!</p>
+<p>📚 Conteúdo atualizado com dados da FAO, Embrapa e IPBES.</p>
+</footer>
+
+<script>
+// INICIALIZAR CARDS
+function inicializarCards() {
+    const todosCards = document.querySelectorAll('.card-clicavel');
+    todosCards.forEach(card => {
+        const newCard = card.cloneNode(true);
+        card.parentNode.replaceChild(newCard, card);
+        newCard.addEventListener('click', function() {
+            this.classList.toggle('revelado');
+        });
+    });
+}
+
+// RESETAR CARDS
+function resetarTodosCards() {
+    document.querySelectorAll('.card-clicavel.revelado').forEach(card => {
+        card.classList.remove('revelado');
+    });
+    feedback.innerHTML = '🔄 Todos os cards foram fechados!';
+    setTimeout(() => { if(feedback) feedback.innerHTML = '✨ Clique em qualquer card para ver a informação.'; }, 2000);
+}
+
+// CONTADOR
+let valor = 0;
+const contadorEl = document.getElementById('contador');
+let timerInterval = null;
+
+function iniciarContador() {
+    if(timerInterval) clearInterval(timerInterval);
+    valor = 0;
+    contadorEl.innerText = '0%';
+    timerInterval = setInterval(() => {
+        if(valor < 100) {
+            valor++;
+            contadorEl.innerText = valor + '%';
+        } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }, 28);
+}
+
+function resetarOuAcelerar() {
+    if(timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if(valor < 100) {
+            valor = 100;
+            contadorEl.innerText = '100%';
+        } else {
+            iniciarContador();
+        }
+    } else {
+        iniciarContador();
+    }
+}
+contadorEl?.addEventListener('click', resetarOuAcelerar);
+iniciarContador();
+
+// CURIOSIDADES
+const curiosidades = [
+    "🌍 Agricultura regenerativa pode restaurar solos degradados em apenas 5 anos.",
+    "💚 Cada hectare de plantio direto evita emissão de 2 toneladas de CO₂ por ano.",
+    "🐝 Abelhas aumentam em 30% a produção de laranja e café.",
+    "📈 Agricultores sustentáveis lucram 20% mais no longo prazo.",
+    "🏞️ Agroflorestas produzem 5x mais biomassa que monoculturas.",
+    "🌽 Produção orgânica cresceu 400% no Brasil na última década.",
+    "💧 Agricultura sustentável reduz o consumo de água em até 70%.",
+    "🌎 O Brasil é referência mundial em integração lavoura-pecuária-floresta."
+];
+const curiosidadeTexto = document.getElementById('curiosidadeTexto');
+document.getElementById('novaCuriosidade')?.addEventListener('click', () => {
+    const aleatoria = curiosidades[Math.floor(Math.random() * curiosidades.length)];
+    curiosidadeTexto.innerText = aleatoria;
+});
+
+// QUIZ 1
+document.querySelectorAll('#quizOpcoes .quiz-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const resposta = btn.getAttribute('data-resposta');
+        const msg = document.getElementById('quizResposta');
+        if(resposta === 'correto') {
+            msg.innerHTML = '✅ Correto! Plantio direto é plantar sem revolver o solo, preservando a palha e a estrutura do terreno.';
+            msg.style.color = '#aaffaa';
+        } else {
+            msg.innerHTML = '❌ Errado! Plantio direto NÃO envolve arar a terra. É uma técnica de conservação do solo.';
+            msg.style.color = '#ffaaaa';
+        }
+    });
+});
+
+// QUIZ 2
+document.querySelectorAll('#quizOpcoes2 .quiz-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const resposta = btn.getAttribute('data-resposta2');
+        const msg = document.getElementById('quizResposta2');
+        if(resposta === 'correto') {
+            msg.innerHTML = '✅ Correto! Agroflorestas produzem alimentos e sequestram carbono ao mesmo tempo.';
+            msg.style.color = '#aaffaa';
+        } else {
+            msg.innerHTML = '❌ Errado! Agroflorestas preservam árvores e evitam agrotóxicos.';
+            msg.style.color = '#ffaaaa';
+        }
+    });
+});
+
+// DICAS E FATOS
+const feedback = document.getElementById('feedbackAcao');
+const dicas = [
+    "🧑‍🌾 Adube verde com leguminosas para fixar nitrogênio naturalmente.",
+    "💡 Reaproveite água da chuva para irrigação.",
+    "🐞 Use joaninhas para controle biológico de pulgões.",
+    "🌻 Plante flores nas bordas para atrair polinizadores.",
+    "🍂 Composte restos orgânicos para adubo rico."
+];
+const fatos = [
+    "📊 O Brasil é o 4º maior produtor de alimentos orgânicos do mundo!",
+    "🌱 Agricultura sustentável emprega 40% mais pessoas que a convencional.",
+    "💧 70% da água doce do mundo é usada na agricultura — economizar é urgente!",
+    "🐝 Sem abelhas, 75% das culturas alimentares do mundo desapareceriam.",
+    "🌎 Solos saudáveis armazenam 3x mais carbono que a atmosfera."
+];
+
+document.getElementById('btnDica')?.addEventListener('click', () => {
+    feedback.innerHTML = `✨ ${dicas[Math.floor(Math.random() * dicas.length)]}`;
+});
+document.getElementById('btnFato')?.addEventListener('click', () => {
+    feedback.innerHTML = `📢 ${fatos[Math.floor(Math.random() * fatos.length)]}`;
+});
+document.getElementById('scrollTopBtn')?.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+document.getElementById('resetarCardsBtn')?.addEventListener('click', resetarTodosCards);
+document.getElementById('modoNoturnoBtn')?.addEventListener('click', () => {
+    document.body.classList.toggle('modo-claro');
+    const btn = document.getElementById('modoNoturnoBtn');
+    btn.innerHTML = document.body.classList.contains('modo-claro') ? '🌞 Modo escuro' : '🌙 Modo claro/escuro';
+});
+
+// MÉTRICAS
+document.getElementById('metricaSolo')?.addEventListener('click', () => alert('🌱 Solos sustentáveis: +32% produtividade e retenção de 200 mil litros de água/ha.'));
+document.getElementById('metricaAgua')?.addEventListener('click', () => alert('💧 Economia de até 58% no consumo de água com técnicas sustentáveis.'));
+document.getElementById('metricaCarbono')?.addEventListener('click', () => alert('🌎 4,2 toneladas de CO₂ por hectare/ano → 70 árvores plantadas!'));
+
+// ANIMAÇÃO FADE
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('show'));
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+inicializarCards();
+feedback.innerHTML = '🎉 30+ PARÁGRAFOS! 6 CARDS INTERATIVOS! QUIZ! Clique nos cards e explore!';
+</script>
+</body>
+</html>
